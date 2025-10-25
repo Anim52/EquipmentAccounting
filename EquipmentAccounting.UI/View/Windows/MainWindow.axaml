@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:conv="clr-namespace:EquipmentAccounting.App.Converter;assembly=EquipmentAccounting.App"
+        xmlns:converter="using:EquipmentAccounting.UI.Converter"
+        xmlns:vm="clr-namespace:EquipmentAccounting.App.ViewModels;assembly=EquipmentAccounting.App"
+        x:Class="EquipmentAccounting.UI.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="MainWindow"
+        FontFamily="{StaticResource RobotoFont}"
+        FontWeight="Bold">
+    <Window.Resources>
+        <converter:SectionToColorConverter x:Key="SectionToColor"/>
+        <converter:BoolToWidthConverter x:Key="BoolToWidthConverter"/>
+    </Window.Resources>
+  <DockPanel>
+        <!-- Верхняя панель -->
+        <Border DockPanel.Dock="Top" Background="#004C99" Padding="10">
+            <TextBlock Text="Система учёта оборудования"
+                       Foreground="White"
+                       FontSize="24"
+                       FontWeight="Bold"/>
+        </Border>
+
+        <!-- Левая панель -->
+        <Border DockPanel.Dock="Left" Background="#E6EEF8"
+                Width="{Binding IsMenuOpen, Converter={StaticResource BoolToWidthConverter}, ConverterParameter='200,50'}">
+            <StackPanel>
+                <!-- Кнопка открытия/сворачивания меню -->
+                <ToggleButton IsChecked="{Binding IsMenuOpen}" Content="☰" Width="160" Height="40" HorizontalAlignment="Left" VerticalContentAlignment="Center"/>
+
+                <!-- Содержание меню -->
+                <Border IsVisible="{Binding IsMenuOpen}" Padding="10">
+                    <StackPanel Spacing="15">
+                        <Button Content="Оборудование"
+                                FontSize="16"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Equipment"
+                                Background="{Binding CurrentSection, Converter={StaticResource SectionToColor}, ConverterParameter=Equipment}"/>
+                        <Button Content="Категории"
+                                FontSize="16"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Category"/>
+                        <Button Content="Местоположения"
+                                FontSize="16"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Location"/>
+                        <Button Content="Ответственные"
+                                FontSize="16"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Responsible"/>
+                        <Button Content="Выйти"
+                                FontSize="16"
+                                Command="{Binding LogoutCommand}"
+                                Background="#CC0000"
+                                Foreground="White"
+                                Margin="0,20,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Основная область контента -->
+        <ContentControl Content="{Binding CurrentView}" Margin="20"/>
+    </DockPanel>
+</Window>

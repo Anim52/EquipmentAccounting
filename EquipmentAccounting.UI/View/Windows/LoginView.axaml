@@ -1,0 +1,107 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctrls="using:EquipmentAccounting.UI"
+        xmlns:vm="clr-namespace:EquipmentAccounting.App.ViewModels;assembly=EquipmentAccounting.App"
+        x:Class="EquipmentAccounting.UI.LoginView"
+        x:DataType="vm:LoginViewModel"
+        Title="Login"
+        Width="500"
+        Height="600"
+        Background="#F3F6FB"
+        FontFamily="{StaticResource RobotoFont}">
+
+    <Window.Resources>
+       <SolidColorBrush x:Key="PrimaryBrush" Color="#007ACC"/>
+        <SolidColorBrush x:Key="InputBgBrush" Color="#F5F7FA"/>
+        <SolidColorBrush x:Key="ErrorBrush" Color="Red"/>
+
+     
+    </Window.Resources>
+ <Window.Styles>
+    <Styles>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#F5F7FA"/>
+            <Setter Property="BorderThickness" Value="0.9"/>
+            <Setter Property="BorderBrush" Value="#ccc"/>
+            <Setter Property="Foreground" Value="#222222"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+
+        <Style Selector="TextBox /template/ Border#PART_BorderElement">
+            <Setter Property="BorderThickness" Value="0.9"/>
+            <Setter Property="BorderBrush" Value="#ccc"/>
+        </Style>
+
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderThickness" Value="0.9"/>
+            <Setter Property="BorderBrush" Value="#007ACC"/>
+        </Style>
+    </Styles>
+</Window.Styles>
+
+
+    <Grid>
+        <Border Width="400"
+                Padding="36"
+                Background="{StaticResource SurfaceBrush}"
+                CornerRadius="15"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                BoxShadow="0 8 20 #00000030">
+            <StackPanel Spacing="20" HorizontalAlignment="Stretch">
+
+                <!-- Заголовок -->
+                <TextBlock Text="Вход"
+                           FontSize="34"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Foreground="#222222"/>
+
+                <!-- Логин -->
+                <TextBox Watermark="Логин"
+                         Text="{Binding Username, Mode=TwoWay}"
+                 
+                         HorizontalAlignment="Stretch"/>
+
+                <!-- Пароль -->
+                <ctrls:MaskedTextBox Password="{Binding Password, Mode=TwoWay}"
+                                     HorizontalAlignment="Stretch"/>
+
+                <!-- Ошибка -->
+                <TextBlock Text="{Binding Error}"
+                           Foreground="{StaticResource ErrorBrush}"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"/>
+
+                <!-- Кнопка входа -->
+                <Button Content="Войти"
+                        Command="{Binding LoginCommand}"
+                        Height="45"
+                        Background="{StaticResource PrimaryBrush}"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        CornerRadius="10"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        HorizontalAlignment="Stretch"/>
+
+                <!-- Кнопка регистрации -->
+                <Button Content="Регистрация"
+                        Click="OnRegisterClick"
+                        Height="45"
+                        Background="Transparent"
+                        BorderBrush="{StaticResource PrimaryBrush}"
+                        BorderThickness="2"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        FontWeight="SemiBold"
+                        CornerRadius="10"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        HorizontalAlignment="Stretch"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

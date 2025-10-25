@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:EquipmentAccounting.App.ViewModels;assembly=EquipmentAccounting.App"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:LocationViewModel"
+             x:Class="EquipmentAccounting.UI.LocationView">
+ <DockPanel Margin="10">
+        <!-- ������ ������ -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,0,0,10">
+           
+            <Button Content="Обновить" Command="{Binding LoadCommand}" Width="100"/>
+            <Button Content="Добавить" Command="{Binding AddCommand}" Width="100"/>
+            <Button Content="Изменить" Command="{Binding EditCommand}" Width="100"/>
+            <Button Content="Удалить" Command="{Binding DeleteCommand}" Width="100"/>
+        </StackPanel>
+
+        <!-- ������� -->
+        <ListBox ItemsSource="{Binding LocationList}"
+         SelectedItem="{Binding SelectedLocation}"
+         BorderBrush="Gray"
+         BorderThickness="1"
+         Margin="0,10,0,0">
+
+    <ListBox.ItemTemplate>
+        <DataTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="{Binding Id}" Width="80"/>
+                <TextBlock Text="{Binding RoomName}" />
+            </StackPanel>
+        </DataTemplate>
+    </ListBox.ItemTemplate>
+</ListBox>
+
+    </DockPanel>
+</UserControl>

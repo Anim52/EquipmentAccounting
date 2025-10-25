@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="EquipmentAccounting.UI.ResponsiblePersonEditWindow"
+        xmlns:vm="clr-namespace:EquipmentAccounting.App.ViewModels;assembly=EquipmentAccounting.App"
+        x:DataType="vm:ResponsiblePersonEditViewModel"
+        Title="ResponsiblePersonEditWindow">
+  <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="ФИО:"/>
+        <TextBox Text="{Binding Person.FullName}"/>
+
+        <TextBlock Text="Должность:"/>
+        <TextBox Text="{Binding Person.Position}"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,20,0,0">
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" Width="100"/>
+            <Button Content="Отмена" Command="{Binding CancelCommand}" Width="100"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

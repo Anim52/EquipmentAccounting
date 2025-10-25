@@ -1,0 +1,91 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:conv="clr-namespace:EquipmentAccounting.UI.Converter"
+             xmlns:local="clr-namespace:EquipmentAccounting.UI"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="550"
+             x:Class="EquipmentAccounting.UI.MaskedTextBox">
+     <UserControl.Resources>
+        <conv:BoolToCharConverter x:Key="BoolToCharConverter" />
+        <conv:EyeIconConverter x:Key="EyeIconConverter" />
+          <SolidColorBrush x:Key="PrimaryBrush" Color="#007ACC"/>
+        <SolidColorBrush x:Key="InputBgBrush" Color="#F5F7FA"/>
+    </UserControl.Resources>
+    <UserControl.Styles>
+    <Styles>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#F5F7FA"/>
+            <Setter Property="BorderThickness" Value="0.9"/>
+            <Setter Property="BorderBrush" Value="#ccc"/>
+            <Setter Property="Foreground" Value="#222222"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+
+        <Style Selector="TextBox /template/ Border#PART_BorderElement">
+            <Setter Property="BorderThickness" Value="0.9"/>
+            <Setter Property="BorderBrush" Value="#ccc"/>
+        </Style>
+
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderThickness" Value="0.9"/>
+            <Setter Property="BorderBrush" Value="#007ACC"/>
+        </Style>
+    </Styles>
+</UserControl.Styles>
+
+     <Border Background="{StaticResource InputBgBrush}"
+            CornerRadius="8"
+            BorderBrush="#E0E6EE"
+            BorderThickness="1"
+            Height="44"
+            Padding="0">
+        <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+
+            <!-- Поле ввода -->
+            <TextBox x:Name="InputBox"
+                     Text="{Binding Password, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=local:MaskedTextBox}}"
+                     PasswordChar="{Binding IsPasswordVisible, Converter={StaticResource BoolToCharConverter}, RelativeSource={RelativeSource AncestorType=local:MaskedTextBox}}"
+                     Background="Transparent"
+                     VerticalContentAlignment="Center"
+                     BorderThickness="0"
+                  
+                     FontSize="14"
+                     Watermark="Пароль"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Stretch"
+                     />
+
+            <!-- Кнопка глаза -->
+            <Button Grid.Column="1"
+                    Width="36"
+                    Height="36"
+                    Margin="0,0,4,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Content="{Binding IsPasswordVisible, Converter={StaticResource EyeIconConverter}, RelativeSource={RelativeSource AncestorType=local:MaskedTextBox}}"
+                    Command="{Binding ToggleVisibilityCommand, RelativeSource={RelativeSource AncestorType=local:MaskedTextBox}}"
+                    FontSize="16"
+                    Cursor="Hand"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+                <Button.Styles>
+                    <!-- Hover эффект -->
+                    <Style Selector="Button:pointerover">
+                        <Setter Property="Background" Value="#E6F0FA"/>
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+
+        </Grid>
+        <Border.Styles>
+            <!-- Hover рамка для Border -->
+            <Style Selector="Border:pointerover">
+                <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            </Style>
+        </Border.Styles>
+    </Border>
+</UserControl>

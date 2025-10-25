@@ -1,0 +1,44 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:EquipmentAccounting.UI.Converter"
+             xmlns:views="clr-namespace:EquipmentAccounting.UI"
+             xmlns:vm="clr-namespace:EquipmentAccounting.App.ViewModels;assembly=EquipmentAccounting.App"
+             x:Class="EquipmentAccounting.UI.App"
+             RequestedThemeVariant="Default"
+             
+             >
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Styles>
+        <FluentTheme />
+       
+    </Application.Styles>
+    <Application.Resources>
+    <local:BoolToCharConverter x:Key="BoolToCharConverter" />
+    <local:EyeIconConverter x:Key="EyeIconConverter" />
+    <FontFamily x:Key="RobotoFont">avares://EquipmentAccounting.UI/Assets/Fonts#Roboto</FontFamily>
+</Application.Resources>
+     <Application.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:EquipmentViewModel}">
+            <views:EquipmentView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:CategoryViewModel}">
+            <views:CategoryView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:LocationViewModel}">
+            <views:LocationView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:ResponsiblePersonViewModel}">
+            <views:ResponsiblePersonView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:UserViewModel}">
+            <views:UserView/>
+        </DataTemplate>
+    </Application.DataTemplates>
+
+
+</Application>
